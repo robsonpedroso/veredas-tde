@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Veredas
+Description=Tela de inicialização do Veredas
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/veredas
+ScriptFile=/usr/share/plymouth/themes/veredas/veredas.script

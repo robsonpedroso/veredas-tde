@@ -1,0 +1,23 @@
+Source: veredas-tde-settings
+Section: x11
+Priority: optional
+Maintainer: Robson Pedroso <robson.pedroso@outlook.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+Homepage: https://robsonpedroso.github.io/veredas/
+Vcs-Browser: https://github.com/robsonpedroso/veredas-tde
+Vcs-Git: https://github.com/robsonpedroso/veredas-tde.git
+
+Package: veredas-tde-settings
+Architecture: all
+Depends: ${misc:Depends}, veredas-tde-artwork (>= 1.0.0),
+ tdm-trinity, tdelibs14-trinity, fonts-dejavu-core
+Description: Veredas default settings for the Trinity Desktop Environment
+ System-wide defaults that give TDE the Veredas look, in the style of KDE 3.5:
+ Plastik widget and window style, Veredas colors, a single bottom panel with
+ the classic K menu, Veredas wallpaper, splash and login screen.
+ .
+ The files live in /usr/share/veredas/tde-profile, registered as a TDE
+ prefix in /etc/tderc. Users can still change everything; their own settings
+ in ~/.trinity take priority. Removing this package restores the TDE defaults.

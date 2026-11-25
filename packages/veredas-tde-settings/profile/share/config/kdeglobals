@@ -1,0 +1,53 @@
+# Padrões do Veredas para o TDE (prefixo /usr/share/veredas/tde-profile).
+# O que o usuário mudar vai para ~/.trinity e tem prioridade sobre este arquivo.
+
+[General]
+widgetStyle=plastik
+background=#e4e6df
+buttonBackground=#e4e6df
+buttonForeground=#1d2420
+foreground=#1d2420
+windowBackground=#ffffff
+windowForeground=#1d2420
+alternateBackground=#eef6f0
+selectBackground=#178a6b
+selectForeground=#ffffff
+linkColor=#0b6b80
+visitedLinkColor=#7a4f9a
+font=DejaVu Sans,10,-1,5,50,0,0,0,0,0
+fixed=DejaVu Sans Mono,10,-1,5,50,0,0,0,0,0
+menuFont=DejaVu Sans,10,-1,5,50,0,0,0,0,0
+toolBarFont=DejaVu Sans,9,-1,5,50,0,0,0,0,0
+taskbarFont=DejaVu Sans,9,-1,5,50,0,0,0,0,0
+desktopFont=DejaVu Sans,10,-1,5,50,0,0,0,0,0
+shadeSortColumn=true
+
+[WM]
+activeBackground=#0b6b80
+activeBlend=#1fb978
+activeForeground=#ffffff
+activeTitleBtnBg=#0f7f86
+inactiveBackground=#c9cec4
+inactiveBlend=#e4e6df
+inactiveForeground=#555e57
+inactiveTitleBtnBg=#d6dad2
+frame=#e4e6df
+inactiveFrame=#e4e6df
+handle=#e4e6df
+inactiveHandle=#e4e6df
+activeFont=DejaVu Sans,10,-1,5,75,0,0,0,0,0
+
+[KDE]
+colorScheme=Veredas.kcsrc
+contrast=5
+widgetStyle=plastik
+ShowIconsOnPushButtons=true
+EffectsEnabled=true
+SingleClick=true
+
+[Icons]
+Theme=crystalsvg
+
+[Locale]
+Country=br
+Language=pt_BR

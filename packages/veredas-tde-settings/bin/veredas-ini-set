@@ -1,0 +1,36 @@
+#!/bin/sh
+# veredas-ini-set ARQUIVO SEÇÃO CHAVE VALOR
+# Define CHAVE=VALOR dentro de [SEÇÃO] num arquivo .ini (tdmrc, tderc, ...).
+#  - troca a linha "CHAVE=..." ou "#CHAVE=..." que já existir na seção;
+#  - senão, acrescenta no fim da seção;
+#  - se a seção não existir, cria no fim do arquivo.
+# Usado pelo veredas-tde-settings e pelos scripts da ISO (autologin do TDM).
+set -eu
+
+[ $# -eq 4 ] || { echo "uso: $0 ARQUIVO SEÇÃO CHAVE VALOR" >&2; exit 2; }
+f=$1; sec=$2; key=$3; val=$4
+
+[ -f "$f" ] || : > "$f"
+tmp=$(mktemp)
+trap 'rm -f "$tmp"' EXIT
+
+awk -v sec="[$sec]" -v key="$key" -v val="$val" '
+  BEGIN { klen = length(key) + 1 }
+  function is_key(line) {
+    sub(/^#[ \t]*/, "", line)
+    return substr(line, 1, klen) == key "="
+  }
+  /^\[/ {
+    if (insec && !done) { print key "=" val; done = 1 }
+    insec = ($0 == sec); if (insec) found = 1
+    print; next
+  }
+  insec && !done && is_key($0) { print key "=" val; done = 1; next }
+  { print }
+  END {
+    if (insec && !done) { print key "=" val; done = 1 }
+    if (!found) { print ""; print sec; print key "=" val }
+  }
+' "$f" > "$tmp"
+
+cat "$tmp" > "$f"

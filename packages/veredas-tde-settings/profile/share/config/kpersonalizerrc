@@ -1,0 +1,3 @@
+# Pula o assistente de primeiro login do TDE (ele sobrescreveria o visual do Veredas)
+[General]
+FirstLogin=false

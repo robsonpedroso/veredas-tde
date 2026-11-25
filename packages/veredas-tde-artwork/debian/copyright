@@ -1,0 +1,42 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: veredas-tde-artwork
+Source: https://github.com/robsonpedroso/veredas-tde
+
+Files: *
+Copyright: 2026 Robson Pedroso <robson.pedroso@outlook.com>
+License: GPL-2+
+
+Files: src/*.svg src/*.png src/*.kcsrc src/ksplash-Theme.rc src/plymouth/* src/tdm/*
+Copyright: 2026 Robson Pedroso <robson.pedroso@outlook.com>
+License: CC-BY-SA-4.0
+
+Files: src/veredas.png
+Copyright: 2026 Robson Pedroso <robson.pedroso@outlook.com>
+License: CC-BY-SA-4.0
+Comment: Wallpaper generated with an AI image model (OpenAI gpt-image) and
+ selected/adapted for Veredas. The file keeps its C2PA provenance metadata.
+
+License: GPL-2+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation; either version 2 of the License, or
+ (at your option) any later version.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+ .
+ On Debian systems, the full text of the GNU General Public License
+ version 2 can be found in /usr/share/common-licenses/GPL-2.
+
+License: CC-BY-SA-4.0
+ Creative Commons Attribution-ShareAlike 4.0 International.
+ .
+ You are free to share and adapt this material for any purpose, even
+ commercially, as long as you give appropriate credit and distribute your
+ contributions under the same license.
+ .
+ The full legal code is available at
+ https://creativecommons.org/licenses/by-sa/4.0/legalcode and in the
+ LICENSE-ARTWORK file of the source repository.

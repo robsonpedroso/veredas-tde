@@ -1,0 +1,79 @@
+// Veredas — tema de boot do Plymouth (módulo "script")
+// Fundo em degradê, logo no centro, barra de progresso e pedido de senha
+// (disco criptografado).
+
+Window.SetBackgroundTopColor(0.122, 0.725, 0.471);    // #1fb978
+Window.SetBackgroundBottomColor(0.043, 0.420, 0.502); // #0b6b80
+
+W = Window.GetWidth();
+H = Window.GetHeight();
+CX = Window.GetX() + W / 2;
+CY = Window.GetY() + H / 2;
+
+// ---------- logo ----------
+logo.image = Image("logo.png");
+logo.sprite = Sprite(logo.image);
+logo.sprite.SetX(CX - logo.image.GetWidth() / 2);
+logo.sprite.SetY(CY - logo.image.GetHeight() / 2 - 40);
+logo.sprite.SetZ(10);
+
+title.image = Image.Text("Veredas", 1, 1, 1, 1, "Sans Bold 22");
+title.sprite = Sprite(title.image);
+title.sprite.SetX(CX - title.image.GetWidth() / 2);
+title.sprite.SetY(CY + logo.image.GetHeight() / 2 - 20);
+title.sprite.SetZ(10);
+
+// ---------- barra de progresso ----------
+box.image = Image("box.png");
+bar.original = Image("bar.png");
+box.sprite = Sprite(box.image);
+box.x = CX - box.image.GetWidth() / 2;
+box.y = CY + logo.image.GetHeight() / 2 + 30;
+box.sprite.SetPosition(box.x, box.y, 10);
+bar.sprite = Sprite();
+bar.sprite.SetPosition(box.x + 2, box.y + 2, 11);
+
+fun progress_callback(duration, progress) {
+  w = Math.Int((bar.original.GetWidth()) * progress);
+  if (w < 1) w = 1;
+  if (bar.image.GetWidth() != w) {
+    bar.image = bar.original.Scale(w, bar.original.GetHeight());
+    bar.sprite.SetImage(bar.image);
+  }
+}
+Plymouth.SetBootProgressFunction(progress_callback);
+
+// ---------- senha (LUKS) ----------
+fun display_password_callback(prompt, bullets) {
+  global.dlg_text.image = Image.Text(prompt, 1, 1, 1, 1, "Sans 12");
+  global.dlg_text.sprite = Sprite(global.dlg_text.image);
+  global.dlg_text.sprite.SetPosition(CX - global.dlg_text.image.GetWidth() / 2, box.y + 30, 20);
+
+  s = "";
+  for (i = 0; i < bullets; i++) s += "●";
+  if (s == "") s = " ";
+  global.dlg_bul.image = Image.Text(s, 1, 0.82, 0.35, 1, "Sans 16");
+  global.dlg_bul.sprite = Sprite(global.dlg_bul.image);
+  global.dlg_bul.sprite.SetPosition(CX - global.dlg_bul.image.GetWidth() / 2, box.y + 56, 20);
+}
+
+fun display_normal_callback() {
+  global.dlg_text.sprite = NULL;
+  global.dlg_bul.sprite = NULL;
+}
+
+Plymouth.SetDisplayPasswordFunction(display_password_callback);
+Plymouth.SetDisplayNormalFunction(display_normal_callback);
+
+// ---------- mensagens ----------
+fun message_callback(text) {
+  global.msg.image = Image.Text(text, 1, 1, 1, 1, "Sans 10");
+  global.msg.sprite = Sprite(global.msg.image);
+  global.msg.sprite.SetPosition(CX - global.msg.image.GetWidth() / 2, Window.GetY() + H - 40, 20);
+}
+Plymouth.SetMessageFunction(message_callback);
+
+fun quit_callback() {
+  logo.sprite.SetOpacity(1);
+}
+Plymouth.SetQuitFunction(quit_callback);

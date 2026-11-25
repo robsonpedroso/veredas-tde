@@ -1,0 +1,27 @@
+#!/bin/sh
+set -e
+
+INI=/usr/lib/veredas/veredas-ini-set
+PREFIX=/usr/share/veredas/tde-profile
+TDMRC=/etc/trinity/tdm/tdmrc
+
+if [ "$1" = configure ]; then
+    # 1) Perfil do Veredas como prefixo global do TDE (mecanismo kiosk).
+    #    Os arquivos de $PREFIX/share/config valem para todos os usuários,
+    #    e ~/.trinity continua tendo prioridade.
+    "$INI" /etc/tderc Directories prefixes "$PREFIX"
+
+    # 2) Tela de login (TDM) com o tema do Veredas.
+    if [ -f "$TDMRC" ]; then
+        "$INI" "$TDMRC" "X-*-Greeter" UseTheme true
+        "$INI" "$TDMRC" "X-*-Greeter" Theme /usr/share/veredas/tdm/Veredas
+        "$INI" "$TDMRC" "X-*-Greeter" GreetString "Bem-vindo ao Veredas (%n)"
+        "$INI" "$TDMRC" "X-*-Greeter" NumLock On
+        # sem a tela "pressione Ctrl+Alt+Del" antes do login
+        "$INI" "$TDMRC" "X-:*-Greeter" UseSAK false
+    fi
+fi
+
+#DEBHELPER#
+
+exit 0

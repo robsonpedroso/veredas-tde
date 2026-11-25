@@ -1,0 +1,29 @@
+# KDE Config File
+[Color Scheme]
+Name=Veredas
+Name[pt_BR]=Veredas
+background=#e4e6df
+buttonBackground=#e4e6df
+buttonForeground=#1d2420
+foreground=#1d2420
+windowBackground=#ffffff
+windowForeground=#1d2420
+alternateBackground=#eef6f0
+selectBackground=#178a6b
+selectForeground=#ffffff
+linkColor=#0b6b80
+visitedLinkColor=#7a4f9a
+activeBackground=#0b6b80
+activeBlend=#1fb978
+activeForeground=#ffffff
+activeTitleBtnBg=#0f7f86
+inactiveBackground=#c9cec4
+inactiveBlend=#e4e6df
+inactiveForeground=#555e57
+inactiveTitleBtnBg=#d6dad2
+frame=#e4e6df
+inactiveFrame=#e4e6df
+handle=#e4e6df
+inactiveHandle=#e4e6df
+contrast=5
+shadeSortColumn=true

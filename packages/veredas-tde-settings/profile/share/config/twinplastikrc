@@ -1,0 +1,5 @@
+[General]
+TitleAlignment=AlignLeft
+AnimateButtons=true
+ColoredBorder=true
+TitleShadow=true

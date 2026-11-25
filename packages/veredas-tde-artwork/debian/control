@@ -1,0 +1,22 @@
+Source: veredas-tde-artwork
+Section: x11
+Priority: optional
+Maintainer: Robson Pedroso <robson.pedroso@outlook.com>
+Build-Depends: debhelper-compat (= 13), librsvg2-bin
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+Homepage: https://robsonpedroso.github.io/veredas/
+Vcs-Browser: https://github.com/robsonpedroso/veredas-tde
+Vcs-Git: https://github.com/robsonpedroso/veredas-tde.git
+
+Package: veredas-tde-artwork
+Architecture: all
+Depends: ${misc:Depends}, plymouth, plymouth-label
+Description: Veredas artwork for the Trinity Desktop Environment
+ Visual identity of Veredas for TDE: color scheme, K menu side image and
+ logo, KSplash login splash, TDM login theme, default wallpaper and the
+ Plymouth boot theme.
+ .
+ The TDE files live in the Veredas profile prefix
+ (/usr/share/veredas/tde-profile), which is activated by
+ veredas-tde-settings.

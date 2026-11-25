@@ -1,0 +1,21 @@
+# Painel único na parte de baixo, como no KDE 3.5:
+# menu K | atalhos | área de trabalho | lista de tarefas | bandeja | relógio
+# (a disposição dos applets é a padrão do kicker, que já é a clássica)
+
+[General]
+Position=3
+Alignment=0
+SizePercentage=100
+ExpandSize=true
+Size=4
+CustomSize=34
+Transparent=false
+LegacyKMenu=true
+ShowToolTips=true
+
+[KMenu]
+UseSidePixmap=true
+SideName=kside.png
+SideTileName=kside_tile.png
+CustomIcon=/usr/share/veredas/pixmaps/veredas-kmenu.png
+ShowText=false

@@ -1,0 +1,16 @@
+#
+# Veredas — tema de splash do TDE (motor "Default", 400x384)
+#
+
+[KSplash Theme: Veredas]
+Name=Veredas
+Name[pt_BR]=Veredas
+Description=Tela de abertura do Veredas
+Description[pt_BR]=Tela de abertura do Veredas
+Version = 1.0
+Author = Robson Pedroso
+Homepage = https://robsonpedroso.github.io/veredas/
+
+# Motor e comportamento
+Engine = Default
+Icons Flashing = false

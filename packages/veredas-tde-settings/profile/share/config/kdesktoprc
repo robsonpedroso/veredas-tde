@@ -1,0 +1,12 @@
+[Background Common]
+CommonDesktop=true
+
+[Desktop0]
+BackgroundMode=Flat
+Color1=#0b6b80
+Wallpaper=/usr/share/veredas/tde-profile/share/wallpapers/veredas.png
+WallpaperMode=ScaleAndCrop
+MultiWallpaperMode=NoMulti
+
+[Desktop Icons]
+ShowHidden=false

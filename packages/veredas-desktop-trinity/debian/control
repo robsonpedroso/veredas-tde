@@ -1,0 +1,35 @@
+Source: veredas-desktop-trinity
+Section: metapackages
+Priority: optional
+Maintainer: Robson Pedroso <robson.pedroso@outlook.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+Homepage: https://robsonpedroso.github.io/veredas/
+Vcs-Browser: https://github.com/robsonpedroso/veredas-tde
+Vcs-Git: https://github.com/robsonpedroso/veredas-tde.git
+
+Package: veredas-desktop-trinity
+Architecture: all
+Depends: ${misc:Depends},
+# --- base do TDE (painel, área de trabalho, janelas, sessão, login) ---
+ tdebase-trinity, tdm-trinity, ksmserver-trinity, twin-trinity, kicker-trinity,
+ kdesktop-trinity, ksplash-trinity, kcontrol-trinity, tdelibs14-trinity,
+ tde-i18n-ptbr-trinity,
+# --- integração com o sistema ---
+ network-manager-tde, tdebluez-trinity, tdepowersave-trinity, polkit-agent-tde,
+ tdesudo-trinity, kmix-trinity,
+# --- aplicativos (poucos, de propósito) ---
+ konqueror-trinity, konsole-trinity, kate-trinity, ark-trinity, kcalc-trinity,
+ ksnapshot-trinity, kpdf-trinity, gwenview-trinity,
+# --- programas: Synaptic + Flatpak (sem Discover) ---
+ synaptic, flatpak,
+# --- X11 e fontes ---
+ xorg, fonts-dejavu-core,
+# --- identidade do Veredas ---
+ veredas-tde-artwork (>= 1.0.0), veredas-tde-settings (>= 1.0.0)
+Description: Veredas desktop, Trinity edition (KDE 3 style)
+ Metapackage that installs the Veredas desktop based on the Trinity Desktop
+ Environment (the maintained fork of KDE 3.5): TDE core, TDM login manager,
+ network/bluetooth/power tools, a small set of applications, Synaptic and
+ Flatpak, plus the Veredas artwork and default settings.

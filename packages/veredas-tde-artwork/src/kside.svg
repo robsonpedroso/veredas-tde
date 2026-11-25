@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="340" viewBox="0 0 24 340">
+  <!-- Faixa lateral do menu K (desenhada na base do menu; kside_tile repete acima) -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b6b80"/>
+      <stop offset="1" stop-color="#1fb978"/>
+    </linearGradient>
+  </defs>
+  <rect width="24" height="340" fill="url(#g)"/>
+  <circle cx="12" cy="322" r="6" fill="#ffd25a"/>
+  <text transform="translate(18 306) rotate(-90)" font-family="DejaVu Sans, Sans" font-weight="bold"
+        font-size="17" fill="#ffffff" letter-spacing="1">Veredas</text>
+</svg>

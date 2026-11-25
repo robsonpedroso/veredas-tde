@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE greeter SYSTEM "greeter.dtd">
+<!-- Veredas — tema da tela de login do TDM (formato de tema do GDM/KDM) -->
+<greeter>
+  <!-- fundo: o papel de parede do Veredas -->
+  <item type="pixmap">
+    <normal file="background.png"/>
+    <pos x="0" y="0" width="100%" height="100%"/>
+  </item>
+
+  <!-- barra inferior -->
+  <item type="rect">
+    <normal color="#0b3f4a" alpha="0.85"/>
+    <pos x="0" y="-48" width="100%" height="48"/>
+    <fixed>
+      <item type="rect">
+        <normal color="#ffd25a"/>
+        <pos x="0" y="0" width="100%" height="2"/>
+      </item>
+      <item type="rect">
+        <normal color="#000000" alpha="0"/>
+        <pos x="0" y="2" width="100%" height="46"/>
+        <box orientation="horizontal" spacing="6" xpadding="12">
+          <item type="rect" id="session_button" button="true">
+            <normal color="#000000" alpha="0"/>
+            <pos y="50%" anchor="w" width="box" height="box"/>
+            <box orientation="horizontal" spacing="6" xpadding="8">
+              <item type="pixmap">
+                <normal file="session.png"/>
+                <pos y="50%" anchor="w"/>
+              </item>
+              <item type="label">
+                <normal color="#ffffff" font="Sans 11"/>
+                <prelight color="#ffd25a" font="Sans 11"/>
+                <active color="#ffab3d" font="Sans 11"/>
+                <pos y="50%" anchor="w"/>
+                <stock type="session"/>
+              </item>
+            </box>
+          </item>
+          <item type="rect" id="language_button" button="true">
+            <normal color="#000000" alpha="0"/>
+            <pos y="50%" anchor="w" width="box" height="box"/>
+            <box orientation="horizontal" spacing="6" xpadding="8">
+              <item type="label">
+                <normal color="#ffffff" font="Sans 11"/>
+                <prelight color="#ffd25a" font="Sans 11"/>
+                <active color="#ffab3d" font="Sans 11"/>
+                <pos y="50%" anchor="w"/>
+                <stock type="language"/>
+              </item>
+            </box>
+          </item>
+          <item type="rect" id="system_button" button="true">
+            <normal color="#000000" alpha="0"/>
+            <show modes="console" type="system"/>
+            <pos y="50%" anchor="w" width="box" height="box"/>
+            <box orientation="horizontal" spacing="6" xpadding="8">
+              <item type="pixmap">
+                <normal file="system.png"/>
+                <pos y="50%" anchor="w"/>
+              </item>
+              <item type="label">
+                <normal color="#ffffff" font="Sans 11"/>
+                <prelight color="#ffd25a" font="Sans 11"/>
+                <active color="#ffab3d" font="Sans 11"/>
+                <pos y="50%" anchor="w"/>
+                <stock type="system"/>
+              </item>
+            </box>
+          </item>
+          <item type="rect" id="disconnect_button" button="true">
+            <normal color="#000000" alpha="0"/>
+            <show modes="flexi,remote"/>
+            <pos y="50%" anchor="w" width="box" height="box"/>
+            <box orientation="horizontal" spacing="6" xpadding="8">
+              <item type="label">
+                <normal color="#ffffff" font="Sans 11"/>
+                <prelight color="#ffd25a" font="Sans 11"/>
+                <active color="#ffab3d" font="Sans 11"/>
+                <pos y="50%" anchor="w"/>
+                <stock type="disconnect"/>
+                <show modes="remote"/>
+              </item>
+              <item type="label">
+                <normal color="#ffffff" font="Sans 11"/>
+                <prelight color="#ffd25a" font="Sans 11"/>
+                <active color="#ffab3d" font="Sans 11"/>
+                <pos y="50%" anchor="w"/>
+                <stock type="quit"/>
+                <show modes="flexi"/>
+              </item>
+            </box>
+          </item>
+        </box>
+      </item>
+    </fixed>
+  </item>
+
+  <item type="label" id="clock">
+    <normal color="#ffffff" font="Sans 11"/>
+    <pos x="-16" y="-24" anchor="e"/>
+    <text>%c</text>
+  </item>
+
+  <!-- aviso de Caps Lock -->
+  <item type="rect" id="caps-lock-warning">
+    <normal color="#ffd25a" alpha="0.9"/>
+    <pos anchor="c" x="50%" y="78%" width="box" height="box"/>
+    <box orientation="vertical" min-width="340" xpadding="10" ypadding="5" spacing="0">
+      <item type="label">
+        <normal color="#1d2420" font="Sans 11"/>
+        <pos x="50%" anchor="n"/>
+        <stock type="caps-lock-warning"/>
+      </item>
+    </box>
+  </item>
+
+  <!-- login automático com tempo -->
+  <item type="rect">
+    <show type="timed"/>
+    <normal color="#ffffff" alpha="0.85"/>
+    <pos anchor="c" x="50%" y="22%" width="box" height="box"/>
+    <box orientation="vertical" min-width="340" xpadding="10" ypadding="5" spacing="0">
+      <item type="label" id="timed-label">
+        <normal color="#1d2420" font="Sans 11"/>
+        <pos x="50%" anchor="n"/>
+        <stock type="timed-label"/>
+      </item>
+    </box>
+  </item>
+
+  <!-- painel de login -->
+  <item type="rect">
+    <normal color="#f4f6f1" alpha="0.92"/>
+    <pos anchor="c" x="50%" y="48%" width="box" height="box"/>
+    <box orientation="vertical" min-width="380" xpadding="30" ypadding="24" spacing="12">
+      <item type="pixmap">
+        <normal file="logo.png"/>
+        <pos anchor="n" x="50%"/>
+      </item>
+      <item type="label">
+        <pos anchor="n" x="50%"/>
+        <normal color="#0b6b80" font="Sans Bold 16"/>
+        <text>Bem-vindo ao Veredas</text>
+      </item>
+      <item type="label">
+        <pos anchor="n" x="50%"/>
+        <normal color="#555e57" font="Sans 10"/>
+        <text>%h</text>
+      </item>
+      <item type="rect" id="talker">
+        <normal color="#000000" alpha="0"/>
+        <pos anchor="n" x="50%" width="box" height="box"/>
+        <box orientation="horizontal" xpadding="0" ypadding="0" spacing="10">
+          <item type="rect">
+            <normal color="#000000" alpha="0"/>
+            <pos anchor="w" y="50%" width="box" height="box"/>
+            <box orientation="vertical" xpadding="0" ypadding="0" spacing="16">
+              <item type="label" id="username-label">
+                <pos anchor="ne" x="100%"/>
+                <normal color="#1d2420" font="Sans 11"/>
+                <stock type="username-label"/>
+              </item>
+              <item type="label" id="password-label">
+                <pos anchor="ne" x="100%"/>
+                <normal color="#1d2420" font="Sans 11"/>
+                <stock type="password-label"/>
+              </item>
+            </box>
+          </item>
+          <item type="rect">
+            <normal color="#000000" alpha="0"/>
+            <pos anchor="w" y="50%" width="box" height="box"/>
+            <box orientation="vertical" xpadding="0" ypadding="0" spacing="10">
+              <item type="entry" id="user-entry">
+                <pos anchor="n" x="50%" height="26" width="190"/>
+              </item>
+              <item type="entry" id="pw-entry">
+                <pos anchor="n" x="50%" height="26" width="190"/>
+              </item>
+            </box>
+          </item>
+        </box>
+      </item>
+    </box>
+    <fixed>
+      <item type="label" id="pam-error">
+        <pos anchor="n" x="50%" y="104%"/>
+        <normal color="#ffffff" font="Sans Bold 11"/>
+        <text></text>
+      </item>
+    </fixed>
+  </item>
+</greeter>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="60" viewBox="0 0 400 60">
+  <!-- Barra de progresso do splash: 7 etapas (centros a cada 400/7 px).
+       render.sh troca @BG@/@FG@/@ACC@ para gerar a versão ativa e a inativa. -->
+  <rect width="400" height="60" fill="@BG@"/>
+  <g fill="none" stroke="@FG@" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 1 ligar -->
+    <g transform="translate(28.6 30)"><path d="M-7 -6 A10 10 0 1 0 7 -6"/><path d="M0 -12 V0"/></g>
+    <!-- 2 hardware -->
+    <g transform="translate(85.7 30)"><rect x="-10" y="-10" width="20" height="20" rx="3"/><rect x="-4" y="-4" width="8" height="8" fill="@FG@"/></g>
+    <!-- 3 sistema -->
+    <g transform="translate(142.9 30)"><circle r="6"/><path d="M0 -12V-8M0 8V12M-12 0H-8M8 0H12M-8.5 -8.5L-6 -6M6 6L8.5 8.5M-8.5 8.5L-6 6M6 -6L8.5 -8.5"/></g>
+    <!-- 4 rede -->
+    <g transform="translate(200 30)"><circle r="11"/><path d="M-11 0H11M0 -11C-6 -5 -6 5 0 11M0 -11C6 -5 6 5 0 11"/></g>
+    <!-- 5 janelas -->
+    <g transform="translate(257.1 30)"><rect x="-12" y="-9" width="24" height="18" rx="2"/><path d="M-12 -4H12"/></g>
+    <!-- 6 painel -->
+    <g transform="translate(314.3 30)"><rect x="-12" y="-9" width="24" height="18" rx="2"/><path d="M-12 5H12"/><circle cx="-8" cy="7" r="0.5"/></g>
+    <!-- 7 pronto: o sol do Veredas -->
+    <g transform="translate(371.4 30)"><circle r="8" fill="@ACC@" stroke="@ACC@"/></g>
+  </g>
+</svg>

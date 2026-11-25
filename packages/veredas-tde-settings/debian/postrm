@@ -1,0 +1,25 @@
+#!/bin/sh
+set -e
+
+TDMRC=/etc/trinity/tdm/tdmrc
+
+if [ "$1" = remove ] || [ "$1" = purge ]; then
+    # Desativa o perfil do Veredas: o TDE volta aos próprios padrões.
+    if [ -f /etc/tderc ]; then
+        sed -i '\|^prefixes=/usr/share/veredas/tde-profile$|d' /etc/tderc
+        # sobrou só o cabeçalho [Directories]? então o arquivo era só nosso
+        if ! grep -qvE '^[[:space:]]*(\[Directories\])?[[:space:]]*$' /etc/tderc; then
+            rm -f /etc/tderc
+        fi
+    fi
+    # Tela de login volta ao tema padrão do TDM
+    if [ -f "$TDMRC" ]; then
+        sed -i -e 's|^Theme=/usr/share/veredas/tdm/Veredas$|Theme=/opt/trinity/share/apps/tdm/themes/o2_enterprise|' \
+               -e 's|^GreetString=Bem-vindo ao Veredas (%n)$|#GreetString=Welcome to Trinity at %n|' \
+               "$TDMRC"
+    fi
+fi
+
+#DEBHELPER#
+
+exit 0

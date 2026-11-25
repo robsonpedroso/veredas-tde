@@ -1,0 +1,17 @@
+[Style]
+PluginLib=twin3_plastik
+CustomButtonPositions=false
+ShowToolTips=true
+
+[Windows]
+FocusPolicy=ClickToFocus
+Placement=Smart
+AnimateMinimize=true
+TitlebarDoubleClickCommand=Maximize
+
+[Desktops]
+Number=4
+Name_1=Área 1
+Name_2=Área 2
+Name_3=Área 3
+Name_4=Área 4

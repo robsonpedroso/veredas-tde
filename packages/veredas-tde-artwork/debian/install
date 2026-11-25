@@ -1,0 +1,4 @@
+build/profile/share     usr/share/veredas/tde-profile/
+build/tdm/Veredas       usr/share/veredas/tdm/
+build/plymouth/veredas  usr/share/plymouth/themes/
+build/pixmaps/*         usr/share/veredas/pixmaps/

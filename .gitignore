@@ -1,0 +1,8 @@
+out/
+*.deb
+*.buildinfo
+*.changes
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,21 @@
+#!/bin/sh
+set -e
+
+T=/usr/share/plymouth/themes
+
+if [ "$1" = configure ]; then
+    update-alternatives --install "$T/default.plymouth" default.plymouth \
+        "$T/veredas/veredas.plymouth" 200
+    # garante um tema de texto (o hook do initramfs só copia o plymouth se existir um)
+    if [ -e "$T/text/text.plymouth" ]; then
+        update-alternatives --install "$T/text.plymouth" text.plymouth \
+            "$T/text/text.plymouth" 50
+    fi
+    if command -v update-initramfs >/dev/null 2>&1 && ls /boot/initrd.img-* >/dev/null 2>&1; then
+        update-initramfs -u || true
+    fi
+fi
+
+#DEBHELPER#
+
+exit 0

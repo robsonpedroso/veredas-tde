@@ -1,0 +1,11 @@
+# Não é um .desktop de verdade, mas segue o mesmo formato
+
+[GdmGreeterTheme]
+Greeter=veredas.xml
+Name=Veredas
+Name[pt_BR]=Veredas
+Description=Tela de login do Veredas
+Description[pt_BR]=Tela de login do Veredas
+Author=Robson Pedroso
+Copyright=CC-BY-SA-4.0
+Screenshot=screenshot.png
