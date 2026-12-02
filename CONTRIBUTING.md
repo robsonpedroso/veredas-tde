@@ -25,7 +25,7 @@ A `main` é protegida: ninguém faz push direto, tudo entra por pull request.
 Em Linux ou WSL2 (Ubuntu 24.04):
 
 ```bash
-sudo apt install dpkg-dev debhelper librsvg2-bin fakeroot lintian
+sudo apt install build-essential dpkg-dev debhelper librsvg2-bin fakeroot lintian
 bash build-debs.sh            # gera out/*.deb
 ```
 

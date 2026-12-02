@@ -24,7 +24,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-            dpkg-dev debhelper librsvg2-bin fakeroot lintian
+            build-essential dpkg-dev debhelper librsvg2-bin fakeroot lintian
 
       - name: Gerar pacotes .deb
         run: bash build-debs.sh
