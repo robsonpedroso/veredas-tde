@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar dependências de build
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            dpkg-dev debhelper librsvg2-bin fakeroot lintian
+
+      - name: Gerar pacotes .deb
+        run: bash build-debs.sh
+
+      - name: Publicar pacotes
+        uses: actions/upload-artifact@v4
+        with:
+          name: veredas-tde-debs
+          path: out/*.deb
+          if-no-files-found: error

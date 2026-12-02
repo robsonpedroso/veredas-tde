@@ -1,0 +1,54 @@
+name: Relatar um problema
+description: Algo no visual ou nos pacotes do Veredas não funciona como deveria.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por relatar! / Thanks for reporting (English is fine too).
+  - type: dropdown
+    id: pacote
+    attributes:
+      label: Pacote
+      options:
+        - veredas-tde-artwork
+        - veredas-tde-settings
+        - veredas-desktop-trinity
+        - build-debs.sh / build
+        - Não sei
+    validations:
+      required: true
+  - type: textarea
+    id: oque
+    attributes:
+      label: O que aconteceu
+      description: Descreva o problema. Screenshots ajudam.
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que era esperado
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como reproduzir
+      placeholder: |
+        1. Instalar ...
+        2. Fazer login ...
+        3. ...
+  - type: input
+    id: sistema
+    attributes:
+      label: Sistema
+      description: Distro/versão, versão do TDE e se é a ISO do Veredas ou instalação manual.
+      placeholder: Ubuntu 24.04, TDE R14.1.x, ISO Veredas
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs (opcional)
+      render: shell

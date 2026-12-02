@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Vulnerabilidade de segurança
+    url: https://github.com/robsonpedroso/veredas-tde/security/advisories/new
+    about: Reporte falhas de segurança de forma privada, não em issue pública.
+  - name: Trinity Desktop Environment (TDE)
+    url: https://www.trinitydesktop.org/
+    about: Problemas do próprio TDE (não do visual do Veredas) devem ir para o projeto Trinity.

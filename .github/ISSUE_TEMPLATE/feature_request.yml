@@ -1,0 +1,22 @@
+name: Sugerir melhoria
+description: Ideia para o visual, os padrões ou o meta-pacote.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: ideia
+    attributes:
+      label: Sugestão
+      description: O que você gostaria que mudasse ou fosse adicionado?
+    validations:
+      required: true
+  - type: textarea
+    id: motivo
+    attributes:
+      label: Por quê
+      description: Que problema isso resolve ou que experiência melhora?
+    validations:
+      required: true
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Alternativas consideradas (opcional)
